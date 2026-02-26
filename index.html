@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Earplugs</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+<main id="stage" class="stage">
+  <div id="frame" class="frame">
+
+  <div class="headCrop">
+    <img class="layer head" id="headImg" src="imgs/ears_desktop.png" alt="Head" draggable="false" />
+  </div>
+
+  <img id="earplugLeft"  class="layer earplug earplug--left"  src="imgs/plugleft.png"  alt="" aria-hidden="true" draggable="false" />
+  <img id="earplugRight" class="layer earplug earplug--right" src="imgs/plugright.png" alt="" aria-hidden="true" draggable="false" />
+
+  <button id="mouthButton" class="layer mouthBtn" type="button" aria-label="Toggle earplugs">
+    <img class="mouth mouth--open"   src="imgs/mouthopen.png"  alt="Open mouth" draggable="false" />
+    <img class="mouth mouth--closed" src="imgs/mouthclose.png" alt="Closed mouth" draggable="false" />
+  </button>
+
+  <div id="message" class="layer message" aria-live="polite">PUT IN EARPLUGS</div>
+  <audio id="bgAudio" src="audio/sound.mp3" preload="auto" loop></audio>
+
+</div>
+</main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

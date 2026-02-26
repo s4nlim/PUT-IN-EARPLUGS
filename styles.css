@@ -1,0 +1,146 @@
+:root{
+  /* ✅ JS가 찍어주는 좌표/크기 변수들(기본값은 fallback) */
+  --plugW: 140px;
+  --padX: 6vw;
+  --padY: 0;
+}
+
+html, body{
+  margin: 0;
+  height: 100%;
+  overflow: hidden; /* scroll 막기 */
+}
+
+.stage{
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background:#5aab28;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.frame{
+  position: absolute;
+  inset: var(--padY) var(--padX); /* top/bottom, left/right */
+  overflow: visible;;              /* cover 크롭이 프레임 안에서만 */
+}
+
+/* head는 무조건 cover로 꽉 차게 */
+.head{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 15;
+  user-select: none;
+  pointer-events: none;
+}
+
+.layer{ position: absolute; }
+
+/* earplugs: left/top은 JS가 세팅(--ax/--ay), 이동은 --tx로 애니메이션 */
+.earplug{
+  left: var(--ax, 50%);
+  top: var(--ay, 50%);
+  width: var(--plugW);
+  height: auto;
+  z-index: 20;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  transition: transform 900ms cubic-bezier(.2,.9,.2,1);
+
+  /* ✅ pivot(귀 구멍에 닿는 지점)을 JS가 --pivot(px)로 잡음 */
+  transform: translate(calc(-1 * var(--pivot, 50%)), -50%) translateX(var(--tx, 0px));
+}
+
+/* 기본은 OUT */
+.earplug--left{ --tx: var(--out, -700px); }
+.earplug--right{ --tx: var(--out, 700px); }
+
+/* plugged면 IN */
+body.is-plugged .earplug--left{ --tx: var(--in, 0px); }
+body.is-plugged .earplug--right{ --tx: var(--in, 0px); }
+
+/* ✅ plug tip 숨기기(plugged일 때만) */
+body.is-plugged .earplug--left{
+  -webkit-mask-image: linear-gradient(to right,
+    rgba(0,0,0,1) 0%,
+    rgba(0,0,0,1) 72%,
+    rgba(0,0,0,0) 86%,
+    rgba(0,0,0,0) 100%
+  );
+          mask-image: linear-gradient(to right,
+    rgba(0,0,0,1) 0%,
+    rgba(0,0,0,1) 72%,
+    rgba(0,0,0,0) 86%,
+    rgba(0,0,0,0) 100%
+  );
+}
+body.is-plugged .earplug--right{
+  -webkit-mask-image: linear-gradient(to left,
+    rgba(0,0,0,1) 0%,
+    rgba(0,0,0,1) 72%,
+    rgba(0,0,0,0) 86%,
+    rgba(0,0,0,0) 100%
+  );
+          mask-image: linear-gradient(to left,
+    rgba(0,0,0,1) 0%,
+    rgba(0,0,0,1) 72%,
+    rgba(0,0,0,0) 86%,
+    rgba(0,0,0,0) 100%
+  );
+}
+
+/* mouth 버튼: JS가 위치(--ax/--ay) + 크기(--mouthW) 세팅 */
+.mouthBtn{
+  left: var(--ax, 50%);
+  top: var(--ay, 80%);
+  width: var(--mouthW);
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+}
+.mouthBtn:focus,
+.mouthBtn:focus-visible{ outline: none; }
+
+.mouth{
+  width: 100%;
+  height: auto;
+  grid-area: 1 / 1;
+  user-select: none;
+}
+.mouth--open{ opacity: 1; transition: opacity 160ms ease; }
+.mouth--closed{ opacity: 0; transition: opacity 160ms ease; }
+
+body.is-plugged .mouth--open{ opacity: 0; }
+body.is-plugged .mouth--closed{ opacity: 1; }
+
+/* message: JS가 위치 찍음 */
+.message{
+  left: var(--ax, 50%);
+  top: var(--ay, 55%);
+  transform: translate(-50%, -50%) scale(0.98);
+  opacity: 0;
+  z-index: 50;
+  pointer-events: none;
+  color: #fff;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: clamp(28px, 6vw, 110px);
+  white-space: nowrap;
+  transition: opacity 260ms ease 140ms, transform 260ms ease 140ms;
+}
+body.is-plugged .message{
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
