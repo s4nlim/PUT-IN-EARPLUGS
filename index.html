@@ -9,7 +9,14 @@
 
 <body>
 <main id="stage" class="stage">
-  <div id="frame" class="frame">
+  <div id="startOverlay" class="startOverlay" role="dialog" aria-modal="true" aria-label="Click to start">
+  <button id="startBtn" class="startBtn" type="button">
+    Oblique Strategies
+  </button>
+  <div class="startHint">Click anywhere</div>
+</div>
+
+    <div id="frame" class="frame">
 
   <div class="headCrop">
     <img class="layer head" id="headImg" src="imgs/ears_desktop.png" alt="Head" draggable="false" />
@@ -24,7 +31,7 @@
   </button>
 
   <div id="message" class="layer message" aria-live="polite">PUT IN EARPLUGS</div>
-  <audio id="bgAudio" src="audio/sound.mp3" preload="auto" loop></audio>
+  <audio id="bgAudio" src="audio/noise.mp3" preload="auto" loop></audio>
 
 </div>
 </main>

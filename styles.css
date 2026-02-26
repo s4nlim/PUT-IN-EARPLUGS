@@ -144,3 +144,40 @@ body.is-plugged .message{
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
 }
+
+.startOverlay{
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(10px);
+}
+
+.startBtn{
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(18px, 2.2vw, 28px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 14px 20px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+}
+
+.startHint{
+  color: rgba(255,255,255,0.85);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+/* 시작하면 overlay 숨기기 */
+body.is-started .startOverlay{
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
